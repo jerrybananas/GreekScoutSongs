@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ελληνικά Προσκοπικά Τραγούδια - Greek Scout Songs PWA">
+    <meta name="theme-color" content="#1e5a8e">
+    <title>Προσκοπικά Τραγούδια</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <header class="app-header">
+            <h1>Προσκοπικά Τραγούδια</h1>
+            <p class="subtitle">Συλλογή Ελληνικών Προσκοπικών Τραγουδιών</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Αναζήτηση τραγουδιού..." aria-label="Αναζήτηση">
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">Όλα</button>
+            <button class="tab-btn" data-filter="favorites">Αγαπημένα</button>
+            <button class="tab-btn" data-filter="downloaded">Offline</button>
+        </div>
+
+        <div id="songList" class="song-list">
+            <!-- Songs will be loaded here dynamically -->
+        </div>
+
+        <footer class="app-footer">
+            <p>Developed by Antonis Rouseas</p>
+        </footer>
+
+        <button id="installBtn" class="install-btn hidden">
+            Εγκατάσταση Εφαρμογής
+        </button>
+    </div>
+
+    <!-- Song Player Screen -->
+    <div id="playerScreen" class="screen">
+        <header class="player-header">
+            <button id="favoriteBtn" class="favorite-btn" aria-label="Αγαπημένο">☆</button>
+            <button id="downloadBtn" class="download-btn" aria-label="Λήψη">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 3v10M6 9l4 4 4-4M3 17h14"/>
+                </svg>
+            </button>
+        </header>
+
+        <div class="song-content">
+            <h2 id="songTitle" class="song-title">Τίτλος Τραγουδιού</h2>
+
+            <div class="lyrics-container">
+                <pre id="lyricsText" class="lyrics-text">Φόρτωση στίχων...</pre>
+            </div>
+        </div>
+
+        <!-- Sticky Audio Player -->
+        <div class="audio-player-sticky">
+            <audio id="audioElement" preload="metadata"></audio>
+
+            <div class="player-controls-inline">
+                <button id="playBtn" class="play-btn" aria-label="Αναπαραγωγή">▶</button>
+
+                <div class="seek-time-container">
+                    <input type="range" id="seekBar" class="seek-bar" min="0" max="100" value="0" aria-label="Πρόοδος">
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
