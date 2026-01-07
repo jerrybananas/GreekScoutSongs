@@ -1,0 +1,41 @@
+{
+  "name": "Ελληνικά Προσκοπικά Τραγούδια",
+  "short_name": "Προσκοπικά Τραγούδια",
+  "description": "Συλλογή Ελληνικών Προσκοπικών Τραγουδιών - Greek Scout Songs PWA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1e5a8e",
+  "theme_color": "#1e5a8e",
+  "orientation": "portrait-primary",
+  "lang": "el",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "education"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Αγαπημένα",
+      "short_name": "Favorites",
+      "description": "Προβολή αγαπημένων τραγουδιών",
+      "url": "./?filter=favorites",
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
